@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        padding: 0;
+        margin: 0;
+        background-color: aquamarine;
+    }
+    .tbl{
+        margin-top: 50px;
+        background-color: aqua;
+    }
+</style>
+<body>
+    <form name="form" action="https://www.yahoo.com/search" onsubmit="return data()">
+        <table class="tbl"    border="1" align="center" cellpadding="15">
+            
+        <tr>
+            <td colspan="2" align="center" class="frm"> Registration form </td>
+        </tr>
+        <tr>
+            <td><label for="">User Name:</label></td>
+            <td><input name="user" type="text" name="" id="" autocomplete="off" placeholder="Enter name..">
+            <div class="err1"></div></td>
+        </tr>
+         
+        <tr>
+            <td><label for="">Password:</label></td>
+            <td><input  name="pass" type="password" name="" id="" autocomplete="off" placeholder="Enter password">
+            <div class="err2"></div></td>
+        </tr>
+
+         <tr>
+            <td><label for="">Confirm Password:</label></td>
+            <td><input  name="cpass" type="password" name="" id="" autocomplete="off" placeholder=" confirm password">
+            <div class="err3"></div></td>
+        </tr>
+         <tr>
+            <td><label for="">Email:</label></td>
+            <td><input  name="eml" type="email" name="" id="" autocomplete="off" placeholder="Enter email address">
+            <div class="err4"></div></td>
+        </tr>
+
+         <tr>
+            <td><label for="">Contact:</label></td>
+            <td><input  name="contact" type="text" name="" id="" autocomplete="off" placeholder="Enter valid contact">
+            <div class="err5"></div></td>
+        </tr>
+
+        <tr>
+            <td colspan="2" align="center" bgcolor="grey"><input type="submit" class="btn" value="submit"></td>
+        </tr>
+
+        
+</table>
+    </form>
+
+    <script>
+    function data(){
+        let d0 = document.form.user;
+        let d1 = document.form.pass;
+        let d2 = document.form.cpass;
+        let d3 = document.form.eml;
+        let d4 = document.form.contact;
+
+        let error0 = document.getElementsByClassName("err0");
+        let error1 = document.getElementsByClassName("err2");
+        let error2 = document.getElementsByClassName("err3");
+        let error3 = document.getElementsByClassName("err4");
+        let error4 = document.getElementsByClassName("err5");
+
+        let return_control = true; 
+
+        if(d0.value.length==0){
+            d0.style.borderColor ="red";
+            error0[0].textContent=" please enter something to search....";
+            return_control = false; 
+        }
+
+        else if(d1.value.length==0){
+            d1.style.borderColor="red";
+            error1[0].textContent="please Enter password";
+            return_control= false;
+        }
+
+        else if(d1.value !== "1234"){
+            d1.style.borderColor="red"; 
+            error1[0].textContent="password must be 1234";
+            return_control= false;
+        } 
+
+        else if(d2.value.length==0){
+            d2.style.borderColor="red";
+            error2[0].textContent="please confirm password";
+            return_control = false;
+        }
+
+        else if(d2.value !== d1.value){
+            d2.style.borderColor="red";
+            error2[0].textContent="password do not match";
+            return_control = false;
+        }
+
+        else if(d3.value.length==0){
+            d3.style.borderColor="red";
+            error3[0].textContent="Pleasse Enter valid Email";
+            return_control=false;
+        }
+
+        else if(d4.value.length==0){
+            d4.style.borderColor="red";
+            error4[0].textContent="Pleasse Enter valid contact";
+            return_control=false;
+        }
+
+        if(return_control)
+        {
+            if(!confirm("Are you sure")){ 
+                return false; 
+            }
+        }
+
+        return return_control; 
+    }
+</script>
+    
+</body>
+</html>
